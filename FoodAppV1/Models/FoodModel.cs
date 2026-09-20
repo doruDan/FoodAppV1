@@ -1,6 +1,5 @@
 ﻿namespace FoodAppV1.Models
 {
-    //să te razbirești cu modelu
     public class FoodModel
     {
         public int FdcId { get; set; }
@@ -13,6 +12,9 @@
         public Nutrient nutrient { get; set; }
         public int id { get; set; }
         public float amount { get; set; }
+
+        public string nutrientName { get; set; }
+        public string unitName { get; set; }
     }
 
     public class Nutrient

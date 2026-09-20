@@ -38,9 +38,9 @@
                         @foreach (var nutrient in Model.foodNutrients)
                         {
                             <tr class="nutrient-row">
-                                <td class="nutrient-name">@nutrient.nutrient.name</td>
-                                <td class="nutrient-value text-right">@nutrient.amount</td>
-                                <td class="nutrient-unit">@nutrient.nutrient.unitName.ToLower()</td>
+                                <td class="nutrient-name">@(nutrient?.nutrient?.name ?? nutrient?.nutrientName ?? "Unknown Nutrient")</td>
+                                <td class="nutrient-value text-right">@(nutrient?.amount ?? 0)</td>
+                                <td class="nutrient-unit">@((nutrient?.nutrient?.unitName ?? nutrient?.unitName ?? "").ToLower())</td>
                             </tr>
                         }
                     </tbody>
