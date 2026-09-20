@@ -4,8 +4,20 @@
 @{
     ViewData["Title"] = "Food Information";
 }
-<form asp-controller="Food" asp-action="FoodDataDisplay" method="post">
-    <label for="foodName">Enter food name:</label>
-    <input type="text" name="foodname" placeholder="Enter your food" />
-    <button type="submit">Search</button>
-</form>
+<div class="serch-wrapper">
+    <header class="search-header">
+        <h1>@ViewData["Title"]</h1>
+        <p class="search-subtitle">Query the USDA database to instantly extract comprehensive nutritional profiles.</p>
+    </header>
+
+    <div class="search-card">
+        <form asp-controller="Food" asp-action="AllFoodsOfType" method="get">
+            <div class="food-input-group">
+                <label for="foodName" class="form-label">Enter food name:</label>
+                <input type="text" id="foodName" name="foodname" placeholder="Apple, oats, chicken breast..."
+                required autocomplete="off" class="form-input"/>
+            </div>
+            <button type="submit" class="search-button">Search</button>
+        </form>
+    </div>
+</div>

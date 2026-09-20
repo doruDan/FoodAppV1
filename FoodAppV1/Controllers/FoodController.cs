@@ -1,4 +1,5 @@
 ﻿using FoodAppV1.Services;
+using FoodAppV1.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FoodAppV1.Controllers
@@ -19,11 +20,26 @@ namespace FoodAppV1.Controllers
             return View();
         }
 
-        [HttpPost]
-        public async Task<IActionResult> FoodDataDisplay(string foodname)
+        [HttpGet]
+        public async Task<IActionResult> AllFoodsOfType(string foodname)
         {
-            var foodInformation = await _foodService.GetFoodInfo(foodname);
-            return View(foodInformation);
+            var foodSearchResults = await _foodService.GetFoodOptions(foodname);
+
+            List<AllFoodsOfTypeDTO> foodsList = foodSearchResults.Select(f => new AllFoodsOfTypeDTO
+            {
+                FdcId = f.FdcId,
+                Description = f.Description,
+            }).ToList();
+
+            return View(foodsList);
+        }
+
+        [HttpGet]
+
+        public async Task<IActionResult> ShowFoodNutrients(int id)
+        {
+            var nutritientsSearchResults = await _foodService.GetFoodDetails(id);
+            return View(nutritientsSearchResults);
         }
     }
 }

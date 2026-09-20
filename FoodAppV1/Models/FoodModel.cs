@@ -1,25 +1,26 @@
 ﻿namespace FoodAppV1.Models
 {
-    // să te razbirești cu modelu: ce-ți trebuie și ce nu
-
+    //să te razbirești cu modelu
     public class FoodModel
     {
-        public Food[] foods { get; set; }
-    }
-
-    public class Food
-    {
-        public int fdcId { get; set; }
-        public string description { get; set; }
+        public int FdcId { get; set; }
+        public string Description { get; set; }
         public Foodnutrient[] foodNutrients { get; set; }
     }
-
     public class Foodnutrient
     {
-        public int nutrientId { get; set; }
-        public string nutrientName { get; set; }
-        public string nutrientNumber { get; set; }
+        public string type { get; set; }
+        public Nutrient nutrient { get; set; }
+        public int id { get; set; }
+        public float amount { get; set; }
+    }
+
+    public class Nutrient
+    {
+        public int id { get; set; }
+        public string number { get; set; }
+        public string name { get; set; }
+        public int rank { get; set; }
         public string unitName { get; set; }
-        public float value { get; set; }
     }
 }

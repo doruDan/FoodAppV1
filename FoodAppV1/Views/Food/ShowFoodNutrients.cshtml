@@ -1,0 +1,51 @@
+﻿@model FoodAppV1.Models.FoodModel
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = Model != null ? Model.Description : "Nutrient Details";
+
+    <div class="nutrients-wrapper">
+        @if (Model == null)
+        {
+            <div class="error-card">
+                <h1>No food data found!</h1>}
+                <p>We couldn't retrieve the specific nutritional profile from the USDA database at this moment.</p>
+            </div>
+        }
+        else
+        {
+            <header class="nutrients-header">
+                <span class="category-badge">USDA food profile</span>
+                <h1>@Model.Description</h1>
+                <p class="food-id-sub">Database ID: <code>@Model.FdcId</code></p>
+            </header>
+
+            <div class="nutrients-card">
+                <div class="card-header-row">
+                    <h2>Nutrient breakdown</h2>
+                </div>
+
+                <table class="nutrients-table">
+                    <thead>
+                        <tr>
+                            <th>Nutrient</th>
+                            <th class="text-right">Value</th>
+                            <th>Unit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var nutrient in Model.foodNutrients)
+                        {
+                            <tr class="nutrient-row">
+                                <td class="nutrient-name">@nutrient.nutrient.name</td>
+                                <td class="nutrient-value text-right">@nutrient.amount</td>
+                                <td class="nutrient-unit">@nutrient.nutrient.unitName.ToLower()</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+}

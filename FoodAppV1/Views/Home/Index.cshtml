@@ -1,8 +1,29 @@
 ﻿@{
     ViewData["Title"] = "Home Page";
 }
+<div class="wrapper">
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <section class="opening-lines">
+        <h1 class="opening-title">Welcome to <span class="brand-highlight">Nutripedia</span></h1>
+        <p class="opening-subtitle">Your own nutritional wiki page for any food you can think of</p>
+
+        <a href="/Home/FoodInfo" class="link-button">Discover your next snack!</a>
+    </section>
+
+    <section class="features-container">
+        <div class="feature-box">
+            <h3>Ultra-fast lookup</h3>
+            <p>Thousands of foods and ingredients at 3 clicks distance</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>All the information you need</h3>
+            <p>Get to know the exact count of everything: from carbs to vitamins</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>Maximum reliability</h3>
+            <p>Official data from USDA</p>
+        </div>
+    </section>
 </div>

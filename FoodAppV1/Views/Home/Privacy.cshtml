@@ -1,6 +1,42 @@
 ﻿@{
     ViewData["Title"] = "Privacy Policy";
 }
-<h1>@ViewData["Title"]</h1>
+<div class="privacy-wrapper">
+    <header class="privacy-header">
+        <h1>@ViewData["Title"]</h1>
+        <p class="last-update">Last updated: May 2026</p>
+    </header>
 
-<p>Use this page to detail your site's privacy policy.</p>
+    <section class="policy-container">
+        <div class="policy-card">
+            <h2>Data collection & API usage</h2>
+            <p>
+                Nutripedia operates as a nutritional wiki and lookup tool. When you search for food items,
+                queries are sent directly to the <strong>USDA FoodData Central API</strong> to retrieve real-time,
+                accurate macronutrient and micronutrient profiles.
+            </p>
+            <p>
+                We do not collect, monitor, or store your search queries on any remote servers. Your nutritional
+                inquiries remain completely private to your session.
+            </p>
+        </div>
+
+        <div class="policy-card">
+            <h2>User accounts and cookies</h2>
+            <p>
+                Currently, Nutripedia does not require user registration, profile creation, or account authentication.
+                Because there are no user databases connected to this version of the application, no personal identification
+                information (PII) is ever tracked.
+            </p>
+        </div>
+
+        <div class="policy-card">
+            <h2>Third-party links</h2>
+            <p>
+                Our app utilizes data streams provided by external government databases. While the information is official
+                and reliable, Nutripedia is not responsible for the privacy practices or data tracking methods employed
+                by external endpoints.
+            </p>
+        </div>
+    </section>
+</div>

@@ -1,31 +1,643 @@
+/* ==========================================================================
+   1. BRAND VARIABLES & GLOBAL DESIGN TOKENS
+   ========================================================================== */
+:root {
+    /* Theme Colors */
+    --bg-main: #12181f; /* Deep slate background */
+    --bg-card: #1a232d; /* Lighter navy card panels */
+    --bg-hover: #222f3e; /* Row highlight state */
+    --brand-green: #2ecc71; /* Primary Nutripedia Green */
+    --brand-green-hover: #27ae60;
+    /* Text Colors */
+    --text-light: #ffffff;
+    --text-muted: #94a3b8;
+    --text-slate-gray: #64748b;
+    --text-body: #e2e8f0;
+    /* Structural Elements */
+    --border-color: #243141;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-main: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   2. HTML & BODY RESET CONFIGURATION
+   ========================================================================== */
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    background-color: var(--bg-main);
+    color: var(--text-body);
+    margin-bottom: 80px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body > .container {
+    flex: 1;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+    color: var(--bs-secondary-color);
+    text-align: end;
 }
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    text-align: start;
+}
+
+/* ==========================================================================
+   3. GLOBAL NAVIGATION BAR & COMPONENT FOOTER
+   ========================================================================== */
+.custom-navbar {
+    background-color: var(--bg-card);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    padding: 15px 0;
+}
+
+    .custom-navbar a {
+        color: var(--text-light) !important;
+    }
+
+/* Mobile dropdown background patch */
+@media (max-width: 575px) {
+    .navbar-collapse {
+        background-color: var(--bg-card);
+        padding: 15px;
+        border-radius: var(--radius-sm);
+        margin-top: 10px;
+    }
+}
+
+.custom-footer {
+    background-color: var(--bg-main);
+    border-top: 1px solid var(--bg-card);
+    padding: 20px 0;
+    color: var(--text-muted) !important;
+}
+
+    .custom-footer a {
+        color: var(--brand-green) !important;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+
+        .custom-footer a:hover {
+            color: var(--brand-green-hover) !important;
+            text-decoration: underline;
+        }
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem var(--text-light), 0 0 0 0.25rem #258cfb;
+}
+
+/* ==========================================================================
+   4. HOME PAGE LAYOUT
+   ========================================================================== */
+.wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.opening-lines {
+    background: linear-gradient(135deg, #1a232d 0%, #222f3e 100%);
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: var(--radius-lg);
+    border: 1px solid #2c3a4a;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow-main);
+}
+
+@media (min-width: 768px) {
+    .opening-lines {
+        padding: 60px 40px;
+        margin-bottom: 50px;
+    }
+}
+
+.opening-title {
+    font-size: 2rem;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+@media (min-width: 768px) {
+    .opening-title {
+        font-size: 2.8rem;
+    }
+}
+
+.brand-highlight {
+    color: var(--brand-green);
+}
+
+.opening-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+@media (min-width: 768px) {
+    .opening-subtitle {
+        font-size: 1.3rem;
+        margin-bottom: 30px;
+    }
+}
+
+.link-button {
+    display: inline-block;
+    background-color: var(--brand-green);
+    color: var(--bg-main);
+    text-decoration: none;
+    padding: 14px 32px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(46, 204, 113, 0.2);
+}
+
+@media (min-width: 768px) {
+    .link-button {
+        padding: 15px 40px;
+        font-size: 1.1rem;
+    }
+}
+
+.link-button:hover {
+    background-color: var(--brand-green-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+    color: var(--bg-main) !important;
+}
+
+/* Home Page Features Grid System */
+.features-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Changed breakpoint trigger to 768px to eliminate vertical iPad empty space margins */
+@media (min-width: 768px) {
+    .features-container {
+        flex-direction: row;
+        gap: 25px;
+        justify-content: space-between;
+    }
+}
+
+.feature-box {
+    flex: 1;
+    background: var(--text-light);
+    padding: 25px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid #eaeded;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (min-width: 768px) {
+    .feature-box {
+        padding: 30px;
+    }
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+.feature-box h3 {
+    color: var(--bg-main) !important;
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+}
+
+.feature-box p {
+    color: #475569 !important;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* ==========================================================================
+   5. PRIVACY PAGE LAYOUT
+   ========================================================================== */
+.privacy-wrapper {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.privacy-header {
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+    .privacy-header h1 {
+        color: var(--text-light);
+        font-size: 2.5rem;
+        margin-bottom: 5px;
+    }
+
+.last-update {
+    color: var(--text-slate-gray);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.privacy-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.policy-card {
+    background-color: var(--bg-card);
+    padding: 30px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+    .policy-card h2 {
+        color: var(--brand-green);
+        font-size: 1.4rem;
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+
+.privacy-card p {
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.policy-card p:last-child {
+    margin-bottom: 0;
+}
+
+.policy-card strong {
+    color: var(--text-light);
+}
+
+/* ==========================================================================
+   6. SEARCH PAGE LAYOUT
+   ========================================================================== */
+.search-wrapper {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.search-header {
+    margin-bottom: 35px;
+}
+
+    .search-header h1 {
+        color: var(--text-light);
+        font-size: 2.5rem;
+        margin-bottom: 8px;
+    }
+
+.search-subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.search-card {
+    background-color: var(--bg-card);
+    padding: 35px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-main);
+}
+
+.search-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.food-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.form-label {
+    color: var(--text-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.form-input {
+    background-color: var(--bg-main);
+    color: var(--text-light);
+    border: 2px solid var(--border-color);
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+}
+
+    .form-input:focus {
+        border-color: var(--brand-green);
+        box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.15);
+    }
+
+    .form-input::placeholder {
+        color: #475569;
+    }
+
+.search-button {
+    background-color: var(--brand-green);
+    color: var(--bg-main);
+    border: none;
+    padding: 14px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .search-button:hover {
+        background-color: var(--brand-green-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(46, 204, 113, 0.2);
+    }
+
+    .search-button:active {
+        transform: translateY(1px);
+    }
+
+/* ==========================================================================
+   7. RESULTS PAGE LAYOUT
+   ========================================================================== */
+.results-wrapper {
+    max-width: 1400px !important;
+    margin: 40px auto 0 auto !important;
+    padding: 0 15px 100px 15px;
+    display: block !important;
+}
+
+@media (min-width: 768px) {
+    .results-wrapper {
+        padding: 0 20px 100px 20px;
+    }
+}
+
+.results-header {
+    margin-bottom: 30px;
+}
+
+    .results-header h1 {
+        color: var(--text-light);
+        font-size: 2.5rem;
+        margin-bottom: 8px;
+    }
+
+.results-subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+.results-container {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0;
+    box-shadow: var(--shadow-main);
+    overflow: visible;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.results-table th:nth-child(2) {
+    text-align: right;
+}
+
+.results-table th {
+    background-color: var(--bg-card);
+    color: var(--text-slate-gray);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    vertical-align: middle;
+    letter-spacing: 1px;
+    padding: 16px 24px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.clickable-row-cell {
+    padding: 0 !important;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.results-table tr:last-child td {
+    border-bottom: none;
+}
+
+.results-row {
+    transition: background-color 0.2s ease;
+}
+
+.result-row:hover {
+    background-color: var(--bg-hover);
+}
+
+.full-row-link {
+    display: flex;
+    flex-direction: column; /* Mobile first stack layout configuration */
+    align-items: flex-start;
+    gap: 8px;
+    padding: 18px 24px;
+    width: 100%;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+@media (min-width: 576px) {
+    .full-row-link {
+        flex-direction: row; /* Desktop horizontal align layout restoration */
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+}
+
+/* FIXED TEXT COLOR HOVER RULE OVER THE MASTER LINK CONTAINER ELEMENT */
+.full-row-link:hover .food-name,
+.full-row-link:focus .food-name,
+.full-row-link:active .food-name {
+    color: var(--brand-green) !important;
+}
+
+.food-name {
+    font-weight: 500;
+    color: var(--text-light);
+    transition: color 0.2s ease;
+}
+
+.food-id {
+    color: var(--text-slate-gray);
+    font-family: monospace;
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   8. NUTRIENT DETAILS PAGE LAYOUT
+   ========================================================================== */
+.nutrients-wrapper {
+    max-width: 1200px;
+    margin: 40px auto 0 auto;
+    padding: 0 20px 100px 20px;
+}
+
+.nutrients-header {
+    margin-bottom: 35px;
+}
+
+.category-badge {
+    display: inline-block;
+    background-color: rgba(46, 204, 113, 0.1);
+    color: var(--brand-green);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(46, 204, 113, 0.2);
+}
+
+.nutrients-header h1 {
+    color: var(--text-light);
+    font-size: 2.3rem;
+    margin: 0 0 8px 0;
+    line-height: 1.2;
+}
+
+.food-id-sub {
+    color: var(--text-slate-gray);
+    margin: 0;
+    font-size: 1rem;
+}
+
+.food-id-sub code {
+    color: #cbd5e1;
+    font-family: monospace;
+    background-color: var(--bg-card);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.nutrients-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-main);
+    overflow: hidden;
+}
+
+.card-header-row {
+    padding: 24px 24px 10px 24px;
+}
+
+.card-header-row h2 {
+    color: var(--text-light);
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.nutrients-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.nutrients-table th {
+    color: var(--text-slate-gray);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 16px 24px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.nutrients-table th:nth-child(2),
+.nutrients-table th:nth-child(3) {
+    text-align: right;
+}
+
+.nutrient-row td {
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 1rem;
+    vertical-align: middle;
+}
+
+.nutrients-table tr:last-child td {
+    border-bottom: none;
+}
+
+.nutrient-name {
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.nutrient-value {
+    color: var(--brand-green);
+    font-family: monospace;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-align: right;
+}
+
+.nutrient-unit {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    text-align: right;
+}
+
+.error-card {
+    background-color: var(--bg-card);
+    border: 1px solid #ff4d4d;
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+}
+
+.error-card h1 {
+    color: #ff4d4d;
+    margin-bottom: 10px;
+}
+
+.text-right {
+    text-align: right !important;
 }
